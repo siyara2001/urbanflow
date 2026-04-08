@@ -1,0 +1,343 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+.w{background:#0a0f1a;color:#e8edf5;font-family:Arial,sans-serif;}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:14px 40px;background:#0d1321;border-bottom:1px solid rgba(255,255,255,0.07);}
+.logo{font-size:20px;font-weight:700;color:#e8edf5;}.logo span{color:#00d4ff;}
+.links{display:flex;gap:22px;}.lnk{font-size:13px;color:rgba(255,255,255,0.5);}.lnk.a{color:#AFA9EC;font-weight:700;}
+.nav-cta{padding:8px 20px;border-radius:24px;background:#00d4ff;color:#0a0f1a;border:none;font-size:13px;font-weight:700;}
+.ph{padding:28px 40px 16px;}
+.bc{font-size:11px;color:rgba(255,255,255,0.3);margin-bottom:8px;}.bc span{color:#AFA9EC;}
+.badge{display:inline-block;padding:4px 12px;border-radius:14px;border:1px solid rgba(226,75,74,0.3);font-size:11px;color:#f09595;margin-bottom:8px;}
+.ptitle{font-size:26px;font-weight:700;color:#e8edf5;margin-bottom:5px;}
+.psub{font-size:13px;color:rgba(255,255,255,0.35);max-width:600px;line-height:1.6;}
+.active-bar{background:rgba(226,75,74,0.08);border:1px solid rgba(226,75,74,0.2);border-radius:10px;padding:12px 20px;margin:14px 40px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;}
+.ab-left{display:flex;align-items:center;gap:10px;}
+.ab-dot{width:8px;height:8px;border-radius:50%;background:#E24B4A;}
+.ab-text{font-size:13px;font-weight:700;color:#f09595;}
+.ab-sub{font-size:11px;color:rgba(226,75,74,0.5);margin-top:1px;}
+.ab-right{display:flex;gap:8px;}
+.abtn{padding:7px 14px;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer;}
+.ab-o{background:transparent;border:1px solid rgba(226,75,74,0.25);color:#f09595;}
+.ab-f{background:#E24B4A;color:#e8edf5;border:none;}
+.filter-panel{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);border-radius:12px;padding:14px 20px;margin:0 40px 16px;}
+.fp-title{font-size:11px;color:rgba(255,255,255,0.25);letter-spacing:0.8px;margin-bottom:10px;font-weight:700;}
+.frow{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:8px;}
+.frow:last-child{margin-bottom:0;}
+.flbl{font-size:11px;color:rgba(255,255,255,0.3);min-width:90px;}
+.fsel{padding:6px 10px;border-radius:8px;border:1px solid rgba(255,255,255,0.1);background:rgba(255,255,255,0.05);color:#e8edf5;font-size:12px;}
+.ftog{display:flex;gap:6px;flex-wrap:wrap;}
+.ftog-btn{padding:5px 12px;border-radius:20px;font-size:11px;cursor:pointer;border:1px solid rgba(255,255,255,0.1);background:transparent;color:rgba(255,255,255,0.4);}
+.ftog-btn.on{background:rgba(226,75,74,0.1);border-color:rgba(226,75,74,0.3);color:#f09595;font-weight:700;}
+.metrics3{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;padding:0 40px;margin-bottom:16px;}
+.mc{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.07);border-radius:10px;padding:12px;}
+.mv{font-size:18px;font-weight:700;margin-bottom:3px;}
+.ml{font-size:10px;color:rgba(255,255,255,0.3);}
+.ms{font-size:10px;margin-top:2px;}
+.good{color:#5DCAA5;}.bad{color:#E24B4A;}.warn{color:#EF9F27;}
+.main-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:16px;padding:0 40px;margin-bottom:16px;}
+.panel{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);border-radius:12px;padding:18px;}
+.ptl{font-size:13px;font-weight:700;color:#e8edf5;margin-bottom:5px;}
+.ptl-sub{font-size:11px;color:rgba(255,255,255,0.25);margin-bottom:12px;}
+.sc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px;}
+.sc{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);border-radius:8px;padding:12px;text-align:center;cursor:pointer;}
+.sc.active{border-color:rgba(226,75,74,0.4);background:rgba(226,75,74,0.06);}
+.sc-ico{width:28px;height:28px;border-radius:50%;margin:0 auto 6px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;}
+.sc-name{font-size:11px;font-weight:700;color:#e8edf5;margin-bottom:2px;}
+.sc.active .sc-name{color:#f09595;}
+.sc-sub{font-size:9px;color:rgba(255,255,255,0.25);}
+.mapsim{background:rgba(226,75,74,0.03);border:1px solid rgba(226,75,74,0.1);border-radius:8px;height:180px;position:relative;overflow:hidden;}
+.road{position:absolute;background:rgba(0,212,255,0.1);}
+.overlay-info{position:absolute;top:8px;left:8px;display:flex;flex-direction:column;gap:4px;}
+.oi-pill{font-size:9px;padding:3px 7px;border-radius:5px;background:rgba(10,15,26,0.88);border:1px solid rgba(255,255,255,0.08);color:rgba(255,255,255,0.4);}
+.oi-pill.act{color:#f09595;border-color:rgba(226,75,74,0.3);}
+.route-list{margin-top:12px;}
+.ro{background:rgba(255,255,255,0.03);border-radius:8px;padding:10px 12px;margin-bottom:7px;display:flex;justify-content:space-between;align-items:center;}
+.ro.best{background:rgba(93,202,165,0.05);border:1px solid rgba(93,202,165,0.25);}
+.ro.warn-route{background:rgba(239,159,39,0.04);border:1px solid rgba(239,159,39,0.15);}
+.ro.bad-route{background:rgba(226,75,74,0.04);border:1px solid rgba(226,75,74,0.1);}
+.ro-left{}.ro-name{font-size:12px;font-weight:700;}
+.ro.best .ro-name{color:#5DCAA5;}.ro.warn-route .ro-name{color:#FAC775;}.ro.bad-route .ro-name{color:#f09595;}
+.ro-det{font-size:10px;color:rgba(255,255,255,0.25);margin-top:2px;}
+.ro-right{display:flex;align-items:center;gap:8px;}
+.ro-time{font-size:14px;font-weight:700;}
+.ro.best .ro-time{color:#5DCAA5;}.ro.warn-route .ro-time{color:#FAC775;}.ro.bad-route .ro-time{color:#f09595;}
+.rec-tag{font-size:10px;padding:2px 7px;border-radius:5px;background:rgba(93,202,165,0.1);color:#9FE1CB;}
+.factors-table{width:100%;border-collapse:collapse;font-size:12px;}
+.factors-table th{text-align:left;padding:7px 8px;color:rgba(255,255,255,0.3);border-bottom:1px solid rgba(255,255,255,0.07);font-weight:700;}
+.factors-table td{padding:7px 8px;border-bottom:1px solid rgba(255,255,255,0.05);color:rgba(255,255,255,0.45);}
+.sla-section{padding:0 40px;margin-bottom:16px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;}
+.sla-card{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);border-radius:12px;padding:16px;}
+.sla-title{font-size:13px;font-weight:700;color:#e8edf5;margin-bottom:12px;}
+.sla-row{display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid rgba(255,255,255,0.05);font-size:12px;}
+.sla-row:last-child{border-bottom:none;}
+.sla-key{color:rgba(255,255,255,0.4);}
+.sla-val{font-weight:700;}
+.incident-feed{padding:0 40px;margin-bottom:16px;}
+.if-title{font-size:13px;font-weight:700;color:#e8edf5;margin-bottom:5px;}
+.if-sub{font-size:11px;color:rgba(255,255,255,0.25);margin-bottom:12px;}
+.if-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.if-item{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);border-radius:10px;padding:12px;display:flex;gap:10px;align-items:flex-start;}
+.if-crit{border-left:3px solid #E24B4A;}
+.if-high{border-left:3px solid #EF9F27;}
+.if-med{border-left:3px solid #AFA9EC;}
+.ifdot{width:7px;height:7px;border-radius:50%;flex-shrink:0;margin-top:4px;}
+.if-content{flex:1;}
+.if-text{font-size:12px;color:rgba(255,255,255,0.5);line-height:1.4;}
+.if-meta{font-size:10px;color:rgba(255,255,255,0.2);margin-top:3px;}
+.if-right{display:flex;flex-direction:column;align-items:flex-end;gap:4px;}
+.if-time{font-size:10px;color:rgba(255,255,255,0.2);}
+.if-badge{font-size:10px;padding:2px 7px;border-radius:5px;}
+.ib-crit{background:rgba(226,75,74,0.1);color:#f09595;}
+.ib-high{background:rgba(239,159,39,0.1);color:#FAC775;}
+.ib-med{background:rgba(127,119,221,0.1);color:#AFA9EC;}
+.coord-section{padding:0 40px;margin-bottom:28px;}
+.cs-title{font-size:13px;font-weight:700;color:#e8edf5;margin-bottom:12px;}
+.coord-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;}
+.coord-card{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);border-radius:10px;padding:14px;text-align:center;}
+.cc-status{width:8px;height:8px;border-radius:50%;margin:0 auto 8px;}
+.cc-name{font-size:12px;font-weight:700;color:#e8edf5;margin-bottom:3px;}
+.cc-detail{font-size:10px;color:rgba(255,255,255,0.3);line-height:1.4;}
+.cc-action{margin-top:8px;font-size:10px;padding:4px 10px;border-radius:6px;border:1px solid rgba(255,255,255,0.1);background:transparent;color:rgba(255,255,255,0.4);cursor:pointer;}
+</style>
+<div class="w">
+  <div class="nav">
+    <div class="logo">Urban<span>Flow</span></div>
+    <div class="links"><span class="lnk">Home</span><span class="lnk">Commuters</span><span class="lnk a">Government</span><span class="lnk">Operators</span><span class="lnk">Tourism & Events</span><span class="lnk">Plans</span></div>
+    <button class="nav-cta">Get Started</button>
+  </div>
+
+  <div class="ph">
+    <div class="bc">Government / <span>Emergency Routing Intelligence</span></div>
+    <div class="badge">Emergency Services & Institutions — Enterprise</div>
+    <div class="ptitle">Emergency Routing Intelligence</div>
+    <div class="psub">Real-time multi-vehicle emergency route calculation with live incident feed, zone-based filtering, SLA tracking, scenario selection and traffic police coordination.</div>
+  </div>
+
+  <div class="active-bar">
+    <div class="ab-left">
+      <div class="ab-dot"></div>
+      <div>
+        <div class="ab-text">1 active emergency dispatch — Colombo National Hospital</div>
+        <div class="ab-sub">Hospital dispatch · Route calculated 1 min ago · Response time tracking active</div>
+      </div>
+    </div>
+    <div class="ab-right">
+      <button class="abtn ab-o">View All Active</button>
+      <button class="abtn ab-o">Notify Traffic Police</button>
+      <button class="abtn ab-f">New Emergency Dispatch</button>
+    </div>
+  </div>
+
+  <div class="filter-panel">
+    <div class="fp-title">FILTER & SCENARIO CONTROLS</div>
+    <div class="frow">
+      <span class="flbl">Emergency type</span>
+      <div class="ftog">
+        <button class="ftog-btn on">Hospital dispatch</button>
+        <button class="ftog-btn">School evacuation</button>
+        <button class="ftog-btn">Corporate evacuation</button>
+        <button class="ftog-btn">Fire & rescue</button>
+        <button class="ftog-btn">Police emergency</button>
+        <button class="ftog-btn">Flood evacuation</button>
+      </div>
+    </div>
+    <div class="frow">
+      <span class="flbl">Zone / district</span>
+      <select class="fsel"><option>Colombo 09 — Maligawatta</option><option>Colombo 01 — Fort</option><option>Colombo 03 — Kollupitiya</option><option>All zones</option></select>
+      <span class="flbl" style="margin-left:8px;">Priority</span>
+      <div class="ftog">
+        <button class="ftog-btn on">P1 — Life threatening</button>
+        <button class="ftog-btn">P2 — Urgent</button>
+        <button class="ftog-btn">P3 — Standard</button>
+      </div>
+    </div>
+    <div class="frow">
+      <span class="flbl">Avoid corridors</span>
+      <div class="ftog">
+        <button class="ftog-btn on">Galle Road (Heavy)</button>
+        <button class="ftog-btn on">Baseline Rd (Accident)</button>
+        <button class="ftog-btn">High Level Rd</button>
+        <button class="ftog-btn">Kandy Road</button>
+      </div>
+      <div style="margin-left:auto;">
+        <button style="padding:7px 16px;border-radius:8px;background:#E24B4A;color:#e8edf5;border:none;font-size:12px;font-weight:700;cursor:pointer;">Calculate Emergency Route</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="metrics3">
+    <div class="mc"><div class="mv" style="color:#5DCAA5;">7 min 40s</div><div class="ml">Calculated response time</div><div class="ms good">Within 8 min SLA ✓</div></div>
+    <div class="mc"><div class="mv" style="color:#00d4ff;">1.2 sec</div><div class="ml">Route calculated in</div><div class="ms good">Real-time recalculation</div></div>
+    <div class="mc"><div class="mv">3</div><div class="ml">Alternate routes</div><div class="ms">All validated</div></div>
+    <div class="mc"><div class="mv" style="color:#EF9F27;">2</div><div class="ml">Active incidents nearby</div><div class="ms warn">Affecting 1 route</div></div>
+    <div class="mc"><div class="mv" style="color:#5DCAA5;">1</div><div class="ml">Active dispatches</div><div class="ms good">1 vehicle en route</div></div>
+  </div>
+
+  <div class="main-grid">
+    <div class="panel">
+      <div class="ptl">Emergency route map — Colombo National Hospital dispatch</div>
+      <div class="ptl-sub">Scenario: Hospital dispatch · Priority: P1 — Life threatening · Zone: Colombo 09</div>
+      <div class="sc-grid">
+        <div class="sc active"><div class="sc-ico" style="background:rgba(226,75,74,0.12);color:#f09595;">H</div><div class="sc-name">Hospital</div><div class="sc-sub">Active dispatch</div></div>
+        <div class="sc"><div class="sc-ico" style="background:rgba(239,159,39,0.1);color:#FAC775;">S</div><div class="sc-name">School</div><div class="sc-sub">Evacuation</div></div>
+        <div class="sc"><div class="sc-ico" style="background:rgba(127,119,221,0.1);color:#AFA9EC;">C</div><div class="sc-name">Corporate</div><div class="sc-sub">Evacuation</div></div>
+        <div class="sc"><div class="sc-ico" style="background:rgba(93,202,165,0.1);color:#9FE1CB;">F</div><div class="sc-name">Fire</div><div class="sc-sub">Rescue</div></div>
+      </div>
+      <div class="mapsim">
+        <div class="road" style="width:4px;height:100%;left:30%;"></div>
+        <div class="road" style="width:4px;height:100%;left:65%;"></div>
+        <div class="road" style="width:100%;height:4px;top:45%;"></div>
+        <div class="road" style="width:100%;height:4px;top:72%;"></div>
+        <div style="position:absolute;width:4px;height:46%;left:30%;top:0;background:#5DCAA5;z-index:2;opacity:0.8;"></div>
+        <div style="position:absolute;width:36%;height:4px;top:45%;left:30%;background:#5DCAA5;z-index:2;opacity:0.8;"></div>
+        <div style="position:absolute;width:4px;height:30%;left:65%;top:0;background:#EF9F27;z-index:2;opacity:0.6;"></div>
+        <div style="position:absolute;width:4px;height:45%;left:65%;top:0;background:rgba(226,75,74,0.4);z-index:1;border:1px dashed #E24B4A;"></div>
+        <div style="position:absolute;width:10px;height:10px;border-radius:50%;background:#E24B4A;border:2px solid #f09595;bottom:24%;left:28%;z-index:3;"></div>
+        <div style="position:absolute;width:10px;height:10px;border-radius:50%;background:#5DCAA5;border:2px solid #9FE1CB;top:42%;left:63%;z-index:3;"></div>
+        <div style="position:absolute;width:8px;height:8px;border-radius:50%;background:#E24B4A;top:40%;left:28%;z-index:4;animation:none;"></div>
+        <div class="overlay-info">
+          <span class="oi-pill act">P1 Emergency Active</span>
+          <span class="oi-pill act">Baseline Rd — AVOID</span>
+          <span class="oi-pill">Weather: Light rain</span>
+        </div>
+        <div style="position:absolute;bottom:8px;right:8px;background:rgba(10,15,26,0.88);padding:4px 8px;border-radius:6px;font-size:10px;display:flex;gap:8px;">
+          <span style="color:#5DCAA5;">— Primary</span>
+          <span style="color:#EF9F27;">— Alternate</span>
+          <span style="color:rgba(226,75,74,0.5);">- - Blocked</span>
+        </div>
+        <div style="position:absolute;top:8px;right:8px;background:rgba(226,75,74,0.12);padding:3px 8px;border-radius:6px;font-size:10px;color:#f09595;border:1px solid rgba(226,75,74,0.25);">Emergency active · 1.2s ago</div>
+      </div>
+      <div class="route-list">
+        <div class="ro best">
+          <div class="ro-left"><div class="ro-name">Primary — Maradana Road</div><div class="ro-det">Clear corridor · No incidents · Traffic police notified</div></div>
+          <div class="ro-right"><span class="rec-tag">Recommended</span><span class="ro-time">7 min</span></div>
+        </div>
+        <div class="ro warn-route">
+          <div class="ro-left"><div class="ro-name">Alternate A — Norris Canal Road</div><div class="ro-det">Moderate congestion at Union Place · Passable for emergency vehicles</div></div>
+          <div class="ro-right"><span class="ro-time">11 min</span></div>
+        </div>
+        <div class="ro bad-route">
+          <div class="ro-left"><div class="ro-name">Alternate B — Galle Road bypass</div><div class="ro-det">Heavy congestion · Not recommended unless primary blocked</div></div>
+          <div class="ro-right"><span class="ro-time">19 min</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="ptl">Real-time access factor analysis</div>
+      <div class="ptl-sub">Live data — updated every 4 seconds</div>
+      <table class="factors-table">
+        <tr><th>Factor</th><th>Primary route</th><th>Status</th></tr>
+        <tr><td>Road congestion</td><td>Low on Maradana Rd</td><td style="color:#5DCAA5;font-weight:700;">Clear ✓</td></tr>
+        <tr><td>Weather conditions</td><td>Light rain — wet roads</td><td style="color:#EF9F27;font-weight:700;">Caution ⚠</td></tr>
+        <tr><td>Reported incidents</td><td>Accident — Baseline Rd (avoid)</td><td style="color:#E24B4A;font-weight:700;">Avoid ✗</td></tr>
+        <tr><td>Road closures</td><td>None on primary route</td><td style="color:#5DCAA5;font-weight:700;">Clear ✓</td></tr>
+        <tr><td>Traffic signal override</td><td>Available — police notified</td><td style="color:#5DCAA5;font-weight:700;">Ready ✓</td></tr>
+        <tr><td>School zones active</td><td>None on primary route</td><td style="color:#5DCAA5;font-weight:700;">Clear ✓</td></tr>
+        <tr><td>Response SLA (P1)</td><td>8 minutes maximum</td><td style="color:#5DCAA5;font-weight:700;">7m 40s ✓</td></tr>
+        <tr><td>Last route recalculation</td><td>1.2 seconds ago</td><td style="color:#00d4ff;font-weight:700;">Live ✓</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="sla-section">
+    <div class="sla-card">
+      <div class="sla-title">SLA performance tracking</div>
+      <div class="sla-row"><span class="sla-key">P1 SLA target</span><span class="sla-val" style="color:#5DCAA5;">8 min — Met ✓</span></div>
+      <div class="sla-row"><span class="sla-key">P2 SLA target</span><span class="sla-val">15 min</span></div>
+      <div class="sla-row"><span class="sla-key">P3 SLA target</span><span class="sla-val">30 min</span></div>
+      <div class="sla-row"><span class="sla-key">SLA met this month</span><span class="sla-val" style="color:#5DCAA5;">94.2%</span></div>
+      <div class="sla-row"><span class="sla-key">SLA breaches (month)</span><span class="sla-val" style="color:#EF9F27;">3</span></div>
+      <div class="sla-row"><span class="sla-key">Avg response time (P1)</span><span class="sla-val" style="color:#5DCAA5;">7 min 22s</span></div>
+    </div>
+
+    <div class="sla-card">
+      <div class="sla-title">Active dispatches — this shift</div>
+      <div class="sla-row"><span class="sla-key">Ambulance #14</span><span class="sla-val" style="color:#E24B4A;">En route — 7 min</span></div>
+      <div class="sla-row"><span class="sla-key">Fire Engine #3</span><span class="sla-val" style="color:#5DCAA5;">Standby — ready</span></div>
+      <div class="sla-row"><span class="sla-key">Police Escort #7</span><span class="sla-val" style="color:#AFA9EC;">Coordinating</span></div>
+      <div class="sla-row"><span class="sla-key">Ambulance #22</span><span class="sla-val" style="color:#5DCAA5;">Available</span></div>
+      <div class="sla-row"><span class="sla-key">Fire Engine #8</span><span class="sla-val" style="color:#5DCAA5;">Available</span></div>
+      <button style="width:100%;margin-top:10px;padding:8px;border-radius:8px;background:rgba(226,75,74,0.1);border:1px solid rgba(226,75,74,0.2);color:#f09595;font-size:12px;font-weight:700;cursor:pointer;">Dispatch Additional Vehicle</button>
+    </div>
+
+    <div class="sla-card">
+      <div class="sla-title">Zone-based risk index — now</div>
+      <div class="sla-row"><span class="sla-key">Colombo 01 (Fort)</span><span class="sla-val" style="color:#EF9F27;">Medium risk</span></div>
+      <div class="sla-row"><span class="sla-key">Colombo 03 (Kollupitiya)</span><span class="sla-val" style="color:#E24B4A;">High risk</span></div>
+      <div class="sla-row"><span class="sla-key">Colombo 09 (Maligawatta)</span><span class="sla-val" style="color:#EF9F27;">Medium risk</span></div>
+      <div class="sla-row"><span class="sla-key">Dehiwala–Mt Lavinia</span><span class="sla-val" style="color:#5DCAA5;">Low risk</span></div>
+      <div class="sla-row"><span class="sla-key">Sri Jayawardenepura</span><span class="sla-val" style="color:#5DCAA5;">Low risk</span></div>
+    </div>
+  </div>
+
+  <div class="incident-feed">
+    <div class="if-title">Live incident feed — affecting emergency routes</div>
+    <div class="if-sub">Real-time incidents cross-referenced against all active emergency routes</div>
+    <div class="if-grid">
+      <div class="if-item if-crit">
+        <div class="ifdot" style="background:#E24B4A;"></div>
+        <div class="if-content">
+          <div class="if-text">3-vehicle accident — Baseline Road junction · Blocking 2 lanes · Confirmed by traffic police</div>
+          <div class="if-meta">Source: Traffic Police API · Cross-ref: 8 commuter reports · Affects: Alternate B route</div>
+        </div>
+        <div class="if-right"><div class="if-time">8 min ago</div><span class="if-badge ib-crit">Critical</span></div>
+      </div>
+      <div class="if-item if-high">
+        <div class="ifdot" style="background:#EF9F27;"></div>
+        <div class="if-content">
+          <div class="if-text">Heavy rain forecast — wet road conditions on Maradana Rd · Reduced visibility · Slippery surfaces</div>
+          <div class="if-meta">Source: Meteorology Dept API · AI confidence: 91% · Affects: Primary route (caution)</div>
+        </div>
+        <div class="if-right"><div class="if-time">Predicted</div><span class="if-badge ib-high">Weather</span></div>
+      </div>
+      <div class="if-item if-med">
+        <div class="ifdot" style="background:#AFA9EC;"></div>
+        <div class="if-content">
+          <div class="if-text">Road works — Galle Road, Dehiwala — 1 lane closed · Not on active emergency routes</div>
+          <div class="if-meta">Source: RDA Schedule · Confirmed · Does not affect current dispatch</div>
+        </div>
+        <div class="if-right"><div class="if-time">Scheduled</div><span class="if-badge ib-med">Roadworks</span></div>
+      </div>
+      <div class="if-item" style="border-left:3px solid #5DCAA5;background:rgba(93,202,165,0.03);">
+        <div class="ifdot" style="background:#5DCAA5;"></div>
+        <div class="if-content">
+          <div class="if-text">Traffic signal override activated — Maradana Road intersection · Coordinated with traffic police for active dispatch</div>
+          <div class="if-meta">Source: UrbanFlow system · Auto-triggered on emergency dispatch · Status: Active</div>
+        </div>
+        <div class="if-right"><div class="if-time">1 min ago</div><span class="if-badge" style="background:rgba(93,202,165,0.1);color:#9FE1CB;">Active</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="coord-section">
+    <div class="cs-title">Emergency coordination — agency status</div>
+    <div class="coord-grid">
+      <div class="coord-card">
+        <div class="cc-status" style="background:#5DCAA5;"></div>
+        <div class="cc-name">Sri Lanka Police</div>
+        <div class="cc-detail">Notified · Signal override active · Officer deployed to Maradana Rd</div>
+        <button class="cc-action">Send Update</button>
+      </div>
+      <div class="coord-card">
+        <div class="cc-status" style="background:#5DCAA5;"></div>
+        <div class="cc-name">Colombo National Hospital</div>
+        <div class="cc-detail">Dispatch confirmed · ER team on standby · Bay 3 reserved</div>
+        <button class="cc-action">Contact Hospital</button>
+      </div>
+      <div class="coord-card">
+        <div class="cc-status" style="background:#EF9F27;"></div>
+        <div class="cc-name">Road Development Authority</div>
+        <div class="cc-detail">Notified of active emergency · Awaiting confirmation of Baseline Rd clearance</div>
+        <button class="cc-action">Request Update</button>
+      </div>
+      <div class="coord-card">
+        <div class="cc-status" style="background:#AFA9EC;"></div>
+        <div class="cc-name">Ministry of Transport</div>
+        <div class="cc-detail">Automated incident report sent · No action required at this stage</div>
+        <button class="cc-action">View Report</button>
+      </div>
+    </div>
+  </div>
+</div>
